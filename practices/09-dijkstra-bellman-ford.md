@@ -11,7 +11,7 @@ Given a weighted graph and a source $s$, find a minimum-weight path from $s$ to 
 
 Output: $d(v)$ is the shortest distance and $\pi(v)$ the vertex before $v$ on a shortest path; unreachable vertices keep $d(v) = \infty$ and $\pi(v) =$ none; $d(s) = 0$.
 
-> **Rule (relaxation of $(u,v)$).** If $d(u) + w(u,v) < d(v)$, then going through $u$ is better: set $d(v) := d(u) + w(u,v)$ and $\pi(v) := u$.
+> **Rule (relaxation of $`(u,v)`$).** If $d(u) + w(u,v) < d(v)$, then going through $u$ is better: set $d(v) := d(u) + w(u,v)$ and $\pi(v) := u$.
 
 All three algorithms start from $d(s) = 0$, everything else $\infty$, and differ only in the order in which they relax edges.
 
@@ -49,7 +49,7 @@ Every vertex is handled after all its predecessors, so one pass suffices: $\Thet
 ## Queue-based Bellman-Ford (QBF)
 Works on any graph with no reachable negative loop, so negative edges are fine. It is like BFS with a FIFO queue, but a vertex may enter the queue many times (never twice at the same moment; a flag `inQ` tracks this).
 
-> **Definition ($e(v)$).** The number of edges on the path that currently gives $d(v)$; it is set to $e(u) + 1$ whenever $(u,v)$ improves $d(v)$.
+> **Definition ($`e(v)`$).** The number of edges on the path that currently gives $d(v)$; it is set to $e(u) + 1$ whenever $(u,v)$ improves $d(v)$.
 
 1. Initialise; $d(s) = 0$, $e(s) = 0$; put $s$ in the queue.
 2. Take $u$ from the queue and relax every edge $(u,v)$.

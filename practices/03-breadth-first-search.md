@@ -44,7 +44,7 @@ Keeping such a table (expanded vertex, queue content, $d$ and $\pi$ of every ver
 ## Running time
 Each reachable vertex enters the queue once and is expanded once.
 
-- Adjacency lists: expanding $u$ costs $\deg(u)$, so the total is $O(n + m)$ (initialisation $\Theta(n)$).
+- Adjacency lists: expanding $u$ costs $\deg(u)$, so the total is $O(n + m)$ (initialisation $`\Theta(n)`$).
 - Adjacency matrix: expanding $u$ scans a whole row, so the total is $O(n^2)$.
 
 > **Pitfall.** Do not set $d(v)$ when $v$ is grey or black: only white vertices get labels. Overwriting would break the shortest-path property.

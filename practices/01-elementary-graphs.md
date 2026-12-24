@@ -34,7 +34,7 @@ A *forest* is a graph whose components are trees. An undirected graph is a fores
 
 In the matrix, $A[i,j] = 1$ iff $(v_i, v_j) \in E$; the diagonal is all 0 and an undirected graph gives a symmetric matrix. In the list form, $A[i]$ points to a singly linked list (S1L) of the neighbours (or children) of $v_i$; an undirected edge appears in two lists.
 
-> **Rule (which one to use).** Sparse graph ($m \in O(n)$): list is much smaller. Dense graph ($m \in \Theta(n^2)$): both cost $\Theta(n^2)$. Many edge tests favour the matrix; many neighbour scans favour the list.
+> **Rule (which one to use).** Sparse graph ($`m \in O(n)`$): list is much smaller. Dense graph ($`m \in \Theta(n^2)`$): both cost $\Theta(n^2)$. Many edge tests favour the matrix; many neighbour scans favour the list.
 
 > **Example.** Undirected graph on $`\{1,2,3\}`$ with edges 1-2, 2-3. Matrix rows: `0 1 0`, `1 0 1`, `0 1 0`. Lists: `1: 2`, `2: 1 -> 3`, `3: 2`.
 
@@ -46,7 +46,7 @@ In the matrix, $A[i,j] = 1$ iff $(v_i, v_j) \in E$; the diagonal is all 0 and an
 
 **Exercise 2 - matrix to lists.** For each row $i$, scan $j = n, \dots, 1$; whenever `A[i,j] = 1`, insert a new node with $j$ at the front of list $i$. Cost $\Theta(n^2)$ because every matrix cell is read.
 
-**Exercise 3 - lists to matrix.** Fill an $n \times n$ matrix with 0 ($\Theta(n^2)$), then walk every list and set `A[i,p.v] := 1`. Total $\Theta(n^2 + m) = \Theta(n^2)$.
+**Exercise 3 - lists to matrix.** Fill an $n \times n$ matrix with 0 ($`\Theta(n^2)`$), then walk every list and set `A[i,p.v] := 1`. Total $\Theta(n^2 + m) = \Theta(n^2)$.
 
 **Exercise 4 - complement in list form.** Lists are sorted by vertex index. For each $i$ walk two things in parallel: the counter $j = 1..n$ and the pointer $p$ into list $i$ (a merge-like pass).
 
